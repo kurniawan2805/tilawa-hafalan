@@ -1,0 +1,20 @@
+{
+  "name": "tilawa-hafalan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PWA cek hafalan Maryam 30-35 dengan Tilawa v5, live on-device",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tilawa/core": "2.5.1",
+    "onnxruntime-web": "1.30.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}
