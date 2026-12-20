@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b3d2e" />
   <meta name="description" content="Cek hafalan Al-Quran dengan Tilawa v5 — live, langsung di perangkatmu." />
+  <link rel="preload" href="/fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
@@ -28,6 +29,20 @@
     </div>
     <label class="check"><input id="free" type="checkbox" /> Mode bebas — baca dari mana saja, aplikasi mendeteksi posisimu</label>
     <label class="check"><input id="pron" type="checkbox" checked /> Cek pengucapan &amp; tajwid (Tilawa v5)</label>
+    <div class="sizeRow">
+      <span id="sizeLabel">Ukuran teks mushaf</span>
+      <button type="button" id="sizeDown" aria-label="Perkecil teks">A−</button>
+      <input id="qsize" type="range" min="1.4" max="2.7" step="0.1" value="1.95" aria-labelledby="sizeLabel" />
+      <button type="button" id="sizeUp" aria-label="Perbesar teks">A+</button>
+    </div>
+    <div class="sizeRow">
+      <span id="themeLabel">Tema halaman</span>
+      <div class="themeBtns" role="group" aria-labelledby="themeLabel">
+        <button type="button" data-theme="auto">Otomatis</button>
+        <button type="button" data-theme="sepia">Sepia</button>
+        <button type="button" data-theme="dark">Gelap</button>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -43,7 +58,19 @@
     <div id="meterWrap" hidden><span>Level mic</span><div id="meter"><div id="meterFill"></div></div><span id="timer">0:00</span></div>
   </section>
 
-  <main class="card" id="passage" dir="rtl" lang="ar" aria-label="Teks ayat"></main>
+  <main class="mushaf" aria-label="Halaman mushaf">
+    <div class="mushaf-frame">
+      <div class="surah-banner" dir="rtl" lang="ar">
+        <span class="banner-orn" aria-hidden="true">۞</span>
+        <span id="bannerName">سورة مريم</span>
+        <span class="banner-orn" aria-hidden="true">۞</span>
+      </div>
+      <div class="banner-meta" id="bannerMeta"></div>
+      <div class="bismillah" id="bismillah" dir="rtl" lang="ar" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <div id="passage" dir="rtl" lang="ar" aria-label="Teks ayat"></div>
+      <div class="mushaf-foot" aria-hidden="true">۞</div>
+    </div>
+  </main>
 
   <section class="card" id="results" hidden>
     <h2>Hasil</h2>

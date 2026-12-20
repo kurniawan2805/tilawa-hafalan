@@ -29,6 +29,10 @@ const detectedEl = $("detected");
 const resultsEl = $("results");
 const summaryEl = $("summary");
 const mistakesEl = $("mistakes");
+const bannerName = $("bannerName");
+const bannerMeta = $("bannerMeta");
+const bismillahEl = $("bismillah");
+const qsizeIn = $<HTMLInputElement>("qsize");
 
 // Default: Adi's current memorization, Maryam 30–35.
 let surah = 19, fromAyah = 30, toAyah = 35;
@@ -63,7 +67,15 @@ async function loadSurahWords(n: number): Promise<string[][]> {
   return (await res.json()).ayahs as string[][];
 }
 
+const arabicNum = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+
 function renderPassage() {
+  const meta = SURAHS[surah - 1];
+  bannerName.textContent = `سورة ${meta?.arabic ?? ""}`;
+  bannerMeta.textContent = `${surahName(surah)} • ayat ${fromAyah}–${toAyah}`;
+  // Bismillah heads a surah in the mushaf, except At-Taubah (9); in
+  // Al-Fatihah it is ayah 1 itself, and mid-surah ranges continue the page.
+  bismillahEl.hidden = !(fromAyah === 1 && surah !== 1 && surah !== 9);
   passageEl.innerHTML = "";
   const frag = document.createDocumentFragment();
   for (let a = fromAyah; a <= toAyah; a++) {
@@ -78,7 +90,8 @@ function renderPassage() {
     });
     const mark = document.createElement("span");
     mark.className = "ayahMark";
-    mark.textContent = ` ﴿${a}﴾ `;
+    mark.setAttribute("aria-label", `akhir ayat ${a}`);
+    mark.textContent = ` ۝${arabicNum(a)} `;
     frag.appendChild(mark);
   }
   passageEl.appendChild(frag);
@@ -273,6 +286,29 @@ surahSel.addEventListener("change", () => {
   if (!running) void refreshPassage();
 });
 for (const el of [fromIn, toIn, freeChk]) el.addEventListener("change", () => { if (!running) void refreshPassage(); });
+
+// Mushaf text size, remembered per device.
+const savedSize = Number(localStorage.getItem("qsize"));
+if (savedSize >= 1.4 && savedSize <= 2.7) qsizeIn.value = String(savedSize);
+const applySize = () => {
+  document.documentElement.style.setProperty("--qsize", `${qsizeIn.value}rem`);
+  localStorage.setItem("qsize", qsizeIn.value);
+};
+qsizeIn.addEventListener("input", applySize);
+applySize();
+$("sizeDown").addEventListener("click", () => { qsizeIn.stepDown(); applySize(); });
+$("sizeUp").addEventListener("click", () => { qsizeIn.stepUp(); applySize(); });
+
+// Page theme: auto (system) / sepia paper / dark, remembered per device.
+const themeBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-theme]")];
+function applyTheme(name: string) {
+  if (name === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = name;
+  themeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === name)));
+  localStorage.setItem("theme", name);
+}
+themeBtns.forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.theme ?? "auto")));
+applyTheme(localStorage.getItem("theme") ?? "auto");
 
 window.addEventListener("offline", () => setStatus("Kamu offline. Model & teks yang sudah terunduh tetap bisa dipakai."));
 window.addEventListener("online", () => setStatus("Kembali online."));

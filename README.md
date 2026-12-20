@@ -39,3 +39,9 @@ berlisensi MIT — lihat `THIRD-PARTY-TILAWA-LICENSE.txt` dan
 `THIRD-PARTY-NOTICES.md` (sumber data latih, teks Tanzil, dll.). Telemetri Tilawa
 dimatikan di kode (`telemetry: false`). Riwayat Hafs saja; hasil cek adalah alat
 latihan, bukan pengganti guru.
+
+Font Quran: Amiri Quran + Amiri Bold (SIL Open Font License 1.1), self-hosted
+di `public/fonts/` beserta teks lisensinya (`OFL-AmiriQuran.txt`,
+`OFL-Amiri.txt`). Layout halaman mushaf mengikuti konvensi mode Reading
+quran.com (kolom tengah, penanda akhir ayat ۝ bernomor Arab, tema sepia,
+kontrol ukuran A−/A+), bukan paginasi mushaf Madani 604 halaman.

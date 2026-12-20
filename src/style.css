@@ -1,42 +1,263 @@
-:root{--bg:#f6f3ec;--card:#fff;--ink:#1c2420;--accent:#0b3d2e;--accent2:#147a5c;--read:#cfe8d8;--cur:#ffe08a;--pron:#ffd9a0;--mem:#ffc4c4}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:16px;max-width:760px;margin-inline:auto}
-header h1{margin:8px 0 4px;color:var(--accent)}
-.sub{margin:0 0 14px;color:#4a554f}
-.card{background:var(--card);border:1px solid #e3ded2;border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.row.two label{flex:1}
-label{display:flex;flex-direction:column;gap:6px;font-size:.92rem;font-weight:600}
-select,input[type=number]{padding:10px;border:1px solid #c9c2b2;border-radius:10px;font-size:1rem;width:100%;background:#fff}
-.check{flex-direction:row;align-items:center;font-weight:500;margin:8px 0}
-.check input{width:20px;height:20px}
-.buttons{align-items:center}
-button,.fileBtn{padding:12px 18px;border-radius:12px;border:1px solid var(--accent);font-size:1rem;cursor:pointer;background:#fff;color:var(--accent);font-weight:700}
-button.primary{background:var(--accent);color:#fff}
-button:disabled{opacity:.55}
-#status{margin-bottom:10px;line-height:1.45}
-#progressWrap{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-progress{flex:1;height:14px}
-#detected{font-weight:700;color:var(--accent2)}
-#passage{font-size:1.9rem;line-height:2.3;text-align:justify;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif}
-#passage .w{border-radius:8px;padding:0 2px;transition:background .15s}
-#passage .w.read{background:var(--read)}
-#passage .w.current{background:var(--cur);outline:2px solid #d9a400}
-#passage .w.warnPron{background:var(--pron)}
-#passage .w.warnMem{background:var(--mem)}
-.ayahMark{color:var(--accent2);font-size:1.2rem}
-#mistakes{line-height:1.7;padding-inline-start:20px}
-footer{color:#5a655f;font-size:.88rem;line-height:1.5}
-@media (prefers-color-scheme:dark){:root{--bg:#121613;--card:#1b211d;--ink:#e8ece9;--read:#234434;--cur:#6b5510;--pron:#6b4a17;--mem:#6e2b2b}select,input[type=number]{background:#121613;color:var(--ink)}button,.fileBtn{background:transparent;color:#9fd8bf}}
-button,.fileBtn,select,input[type=number]{min-height:44px}
-.check{min-height:44px}
-:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-#passage{font-size:clamp(1.55rem,6.2vw,2.1rem);line-height:2.15}
-#meterWrap{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.9rem}
-#meter{flex:1;height:12px;background:#e3ded2;border-radius:6px;overflow:hidden}
-#meterFill{height:100%;width:0;background:var(--accent2);transition:width .08s linear}
-#timer{font-variant-numeric:tabular-nums;font-weight:700}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media (prefers-color-scheme:dark){.sub,footer{color:#aeb8b1}#meter{background:#2a332d}}
-[hidden]{display:none!important}
-#passage .w{padding:0 1px;border-radius:6px}
+/* Tilawa Hafalan — mushaf page design.
+   Quran font: Amiri Quran (OFL, self-hosted in /fonts), Amiri Bold for the
+   surah cartouche. UI text stays system-ui. */
+@font-face {
+  font-family: "Amiri Quran";
+  src: url("/fonts/amiri-quran.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/amiri-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f3efe4;
+  --card: #fffdf7;
+  --ink: #1c2420;
+  --muted: #4a554f;
+  --accent: #0b3d2e;
+  --accent2: #147a5c;
+  --line: #e0d8c4;
+  --paper: #fdf8ea;
+  --paper-ink: #23201a;
+  --gold: #b08a2e;
+  --gold-soft: #d9bc72;
+  --read: rgba(46, 139, 87, 0.22);
+  --cur: rgba(245, 197, 66, 0.55);
+  --pron: rgba(240, 165, 60, 0.45);
+  --mem: rgba(220, 80, 80, 0.38);
+  --qsize: 1.95rem;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+header h1 { margin: 8px 0 4px; color: var(--accent); }
+.sub { margin: 0 0 14px; color: var(--muted); line-height: 1.45; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.row.two label { flex: 1; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; font-weight: 600; }
+select, input[type="number"] {
+  padding: 10px;
+  border: 1px solid #c9c2b2;
+  border-radius: 10px;
+  font-size: 1rem;
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  min-height: 44px;
+}
+.check { flex-direction: row; align-items: center; font-weight: 500; margin: 8px 0; min-height: 44px; }
+.check input { width: 20px; height: 20px; flex: none; }
+.sizeRow { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 0.92rem; font-weight: 600; flex-wrap: wrap; }
+.sizeRow input[type="range"] { flex: 1; min-width: 110px; min-height: 44px; accent-color: var(--accent2); }
+.sizeRow > button { padding: 8px 14px; }
+.themeBtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.themeBtns button { padding: 8px 14px; font-weight: 600; }
+.themeBtns button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.buttons { align-items: center; }
+button, .fileBtn {
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+button.primary { background: var(--accent); color: #fff; }
+button:disabled { opacity: 0.55; }
+:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+#status { margin-bottom: 10px; line-height: 1.45; }
+#progressWrap { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+progress { flex: 1; height: 14px; }
+#detected { font-weight: 700; color: var(--accent2); margin-top: 8px; }
+#meterWrap { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 0.9rem; }
+#meter { flex: 1; height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+#meterFill { height: 100%; width: 0; background: var(--accent2); transition: width 0.08s linear; }
+#timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+#mistakes { line-height: 1.7; padding-inline-start: 20px; }
+footer { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+
+/* ---- Mushaf page ---- */
+.mushaf { margin-bottom: 14px; }
+.mushaf-frame {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(217, 188, 114, 0.14), transparent 60%),
+    linear-gradient(180deg, #fffdf4, var(--paper) 18%, #faf2dc);
+  color: var(--paper-ink);
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold-soft);
+  outline-offset: -7px;
+  border-radius: 6px;
+  padding: clamp(18px, 5vw, 34px) clamp(16px, 5.5vw, 38px) clamp(14px, 4vw, 26px);
+  box-shadow: 0 10px 28px rgba(60, 48, 16, 0.16), inset 0 0 0 1px rgba(176, 138, 46, 0.25);
+}
+.mushaf-frame::before,
+.mushaf-frame::after {
+  content: "❁";
+  position: absolute;
+  color: var(--gold);
+  font-size: 1rem;
+  line-height: 1;
+}
+.mushaf-frame::before { top: 5px; inset-inline-start: 8px; }
+.mushaf-frame::after { bottom: 5px; inset-inline-end: 8px; }
+
+.surah-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(90deg, #082e22, var(--accent) 22%, #11573f 50%, var(--accent) 78%, #082e22);
+  color: #f3e2ae;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 4px 20px 10px;
+  font-family: "Amiri", "Amiri Quran", serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.7;
+  text-align: center;
+  box-shadow: inset 0 0 0 2px rgba(243, 226, 174, 0.25);
+}
+.banner-orn { color: var(--gold-soft); font-size: 0.62em; }
+.banner-meta {
+  text-align: center;
+  color: #7a6428;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 8px 0 2px;
+}
+.bismillah {
+  text-align: center;
+  font-family: "Amiri Quran", serif;
+  font-size: calc(var(--qsize) * 0.92);
+  line-height: 2;
+  margin: 4px 0 2px;
+}
+#passage {
+  font-family: "Amiri Quran", "Scheherazade New", serif;
+  font-size: var(--qsize);
+  line-height: 2.25;
+  text-align: justify;
+  text-justify: inter-word;
+  overflow-wrap: break-word;
+}
+#passage .w {
+  border-radius: 6px;
+  padding: 0 1px;
+  transition: background 0.15s;
+}
+#passage .w.read { background: var(--read); }
+#passage .w.current { background: var(--cur); box-shadow: inset 0 -3px 0 #d9a400; }
+#passage .w.warnPron { background: var(--pron); box-shadow: inset 0 -3px 0 #d9822b; }
+#passage .w.warnMem { background: var(--mem); box-shadow: inset 0 -3px 0 #c0392b; }
+.ayahMark {
+  color: var(--gold);
+  font-size: 0.72em;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+.mushaf-foot {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.05rem;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121613;
+    --card: #1b211d;
+    --ink: #e8ece9;
+    --muted: #aeb8b1;
+    --line: #2c352e;
+    --paper: #232a22;
+    --paper-ink: #ede4cb;
+    --gold: #c9a44a;
+    --gold-soft: #8a7134;
+    --read: rgba(74, 180, 120, 0.28);
+    --cur: rgba(245, 197, 66, 0.42);
+    --pron: rgba(240, 165, 60, 0.4);
+    --mem: rgba(230, 100, 100, 0.42);
+  }
+  header h1 { color: #9fd8bf; }
+  select, input[type="number"] { background: #121613; border-color: #3a453c; }
+  button, .fileBtn { color: #9fd8bf; }
+  button.primary { color: #0b2018; background: #9fd8bf; border-color: #9fd8bf; }
+  .mushaf-frame {
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(201, 164, 74, 0.1), transparent 60%),
+      linear-gradient(180deg, #28302a, var(--paper) 20%, #1f261f);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(201, 164, 74, 0.22);
+  }
+  .banner-meta { color: #cbb26a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Theme choice (quran.com-style sepia paper alongside auto/dark) */
+html[data-theme="sepia"] {
+  --bg: #ece0c8;
+  --card: #f7efdb;
+  --paper: #f6ead0;
+  --line: #d8c9a4;
+}
+html[data-theme="sepia"] .mushaf-frame {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(176, 138, 46, 0.18), transparent 60%),
+    linear-gradient(180deg, #fbf3dd, var(--paper) 18%, #f1e2bd);
+}
+html[data-theme="dark"] {
+  --bg: #121613; --card: #1b211d; --ink: #e8ece9; --muted: #aeb8b1;
+  --line: #2c352e; --paper: #232a22; --paper-ink: #ede4cb;
+  --gold: #c9a44a; --gold-soft: #8a7134;
+  --read: rgba(74, 180, 120, 0.28); --cur: rgba(245, 197, 66, 0.42);
+  --pron: rgba(240, 165, 60, 0.4); --mem: rgba(230, 100, 100, 0.42);
+}
+html[data-theme="dark"] header h1 { color: #9fd8bf; }
+html[data-theme="dark"] select, html[data-theme="dark"] input[type="number"] { background: #121613; border-color: #3a453c; }
+html[data-theme="dark"] button, html[data-theme="dark"] .fileBtn { color: #9fd8bf; }
+html[data-theme="dark"] button.primary, html[data-theme="dark"] .themeBtns button[aria-pressed="true"] { color: #0b2018; background: #9fd8bf; border-color: #9fd8bf; }
+html[data-theme="dark"] .mushaf-frame {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(201, 164, 74, 0.1), transparent 60%),
+    linear-gradient(180deg, #28302a, var(--paper) 20%, #1f261f);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(201, 164, 74, 0.22);
+}
+html[data-theme="dark"] .banner-meta { color: #cbb26a; }
+html[data-theme="sepia"] { --ink: #2a2418; --muted: #5d5138; --paper-ink: #2a2113; }
+html[data-theme="sepia"] header h1 { color: var(--accent); }
+html[data-theme="sepia"] select, html[data-theme="sepia"] input[type="number"] { background: #fffaf0; border-color: #c9b98f; color: var(--ink); }
+html[data-theme="sepia"] button, html[data-theme="sepia"] .fileBtn { color: var(--accent); }
+html[data-theme="sepia"] button.primary, html[data-theme="sepia"] .themeBtns button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+html[data-theme="sepia"] .banner-meta { color: #7a6428; }
+#sizeLabel, #themeLabel { flex-basis: 100%; }
